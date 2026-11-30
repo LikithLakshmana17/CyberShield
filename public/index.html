@@ -5,281 +5,467 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090b09">
-  <meta name="description" content="CyberShield helps you recognise online scams and digital threats.">
-  <title>CyberShield | Digital Safety</title>
+  <meta name="description" content="CyberShield helps you recognise online scams, understand digital threats and make safer decisions.">
+  <title>CyberShield | Think Before You Trust</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
 <nav class="navbar">
-  <a href="#home" class="brand"><span class="brand-mark">C</span> CyberShield</a>
-  <button id="menuToggle" class="clear-button" type="button">Menu</button>
+  <a href="#home" class="brand">
+    <span class="brand-mark">C</span>
+    <span>CyberShield</span>
+  </a>
+
+  <button class="clear-button" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
   <div class="nav-links" id="navLinks">
+    <a href="#scanner">Scanner</a>
+    <a href="#urlChecker">URL Check</a>
     <a href="#dashboard">Dashboard</a>
-    <a href="#scanner">Message Scanner</a>
-    <a href="#urlChecker">URL Checker</a>
-    <a href="#assistant">AI Assistant</a>
     <a href="#awareness">Academy</a>
-    <a href="#help">Help Centre</a>
+    <a href="#assistant">AI Assistant</a>
+    <a href="#help">Help</a>
   </div>
-  <button id="seniorModeToggle" class="clear-button" type="button">Senior Mode</button>
+
+  <button id="seniorModeToggle" class="clear-button">Senior Mode</button>
 </nav>
 
-<main>
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow">
+      <span class="status-dot"></span>
+      DIGITAL SAFETY PLATFORM
+    </span>
 
-<section class="hero reveal" id="home">
-  <div class="eyebrow"><span class="status-dot"></span> YOUR DIGITAL SAFETY COMPANION</div>
-  <h1>Think before<br>you <span class="accent">trust.</span></h1>
-  <p class="hero-copy">Suspicious message? Unexpected link? Let AI help you understand warning signs before you take action.</p>
-  <div class="hero-actions">
-    <a href="#scanner" class="primary-button">Analyse a message</a>
-    <a href="#awareness" class="text-link">Learn to stay safe</a>
-  </div>
-  <div class="hero-note">A smarter first step towards digital awareness.</div>
-</section>
+    <h1>
+      Think before<br>
+      you <span class="accent">trust.</span>
+    </h1>
 
-<!-- DASHBOARD -->
-<section class="reveal" id="dashboard">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">01 / OVERVIEW</div>
-      <h2>Your safety dashboard.</h2>
+    <p>
+      Scams are getting smarter. Stay one step ahead.
+      Analyse suspicious messages, check links and learn
+      how to protect yourself online.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#scanner" class="primary-button">Check a message →</a>
+      <a href="#awareness" class="text-link">Learn about scams</a>
     </div>
-  </div>
 
-  <div class="awareness-grid">
-    <article class="awareness-card">
-      <span class="card-number">TOTAL</span>
-      <h3 id="totalScans">0</h3>
-      <p>Messages analysed</p>
-    </article>
-    <article class="awareness-card">
-      <span class="card-number">HIGH RISK</span>
-      <h3 id="highRiskScans">0</h3>
-      <p>High-risk detections</p>
-    </article>
-    <article class="awareness-card">
-      <span class="card-number">URL</span>
-      <h3 id="totalUrlChecks">0</h3>
-      <p>URL checks</p>
-    </article>
+    <p class="hero-note">
+      Built to help you make safer digital decisions.
+    </p>
   </div>
-
-  <div class="scanner-card">
-    <h3>Recent activity</h3>
-    <div id="scanHistory">
-      <p>No recent activity available.</p>
-    </div>
-    <button id="clearHistoryButton" class="clear-button" type="button">Clear history</button>
-  </div>
-</section>
+</header>
 
 <!-- MESSAGE SCANNER -->
-<section class="scanner-section reveal" id="scanner">
+<section class="scanner-section" id="scanner">
   <div class="section-heading">
-    <div>
-      <div class="eyebrow">02 / MESSAGE ANALYSIS</div>
-      <h2>Let's inspect it.</h2>
-    </div>
-    <span class="live-label"><span class="status-dot"></span> AI POWERED</span>
+    <span class="eyebrow">01 / MESSAGE ANALYSIS</span>
+    <h2>Is this message <span class="accent">safe?</span></h2>
+    <p>Paste a suspicious SMS, email, WhatsApp message or online offer.</p>
   </div>
 
   <div class="scanner-card">
-    <label for="userInput">PASTE YOUR MESSAGE</label>
-    <textarea id="userInput" maxlength="12000" placeholder="Paste a suspicious SMS, email, WhatsApp message or other text here..."></textarea>
+    <div class="scanner-header">
+      <span>MESSAGE ANALYSER</span>
+      <span class="live-label">AI ANALYSIS</span>
+    </div>
+
+    <textarea
+      id="userInput"
+      placeholder="Paste the suspicious message here..."
+      rows="7"
+    ></textarea>
 
     <div class="input-footer">
-      <span id="charCount">0 / 12000</span>
-      <button id="clearButton" class="clear-button" type="button">Clear</button>
+      <span>Do not include passwords or sensitive personal information.</span>
     </div>
 
     <div class="scanner-actions">
-      <button id="scanButton" class="primary-button" type="button">
-        <span id="scanButtonText">Analyse message</span>
+      <button id="analyzeButton" class="primary-button">
+        Analyse message →
+      </button>
+      <button id="clearButton" class="clear-button">
+        Clear
       </button>
     </div>
 
     <div class="examples">
-      <span>TRY AN EXAMPLE</span>
-      <button id="suspiciousExample" class="example-btn" type="button">Bank alert</button>
-      <button id="normalExample" class="example-btn" type="button">Normal message</button>
+      <span>Try an example:</span>
+      <button class="example-btn" data-example="phishing">Fake bank SMS</button>
+      <button class="example-btn" data-example="job">Job offer</button>
+      <button class="example-btn" data-example="prize">Prize message</button>
     </div>
   </div>
 
-  <div id="result" class="result-section hidden" aria-live="polite">
+  <div id="resultSection" class="result-section hidden">
     <div class="result-top">
-      <div>
-        <div class="eyebrow">ANALYSIS REPORT</div>
+      <div class="score-panel">
+        <span class="eyebrow">RISK ASSESSMENT</span>
         <h3 id="riskTitle">Analysis result</h3>
+        <div class="score-number" id="riskScore">--</div>
+        <p class="score-description" id="riskDescription"></p>
       </div>
     </div>
 
-    <div class="score-panel">
-      <div class="score-number">
-        <span id="riskScore">0</span><small>/100</small>
-      </div>
-      <div class="score-description">
-        <strong id="riskText"></strong>
-        <p id="riskRecommendation"></p>
-      </div>
-    </div>
+    <div class="result-details" id="resultDetails"></div>
 
-    <div class="risk-meter">
-      <div id="riskMeterFill"></div>
+    <div class="disclaimer">
+      AI analysis is not a guarantee. Verify suspicious claims independently.
     </div>
-
-    <div class="result-details">
-      <div class="detail-box">
-        <span class="detail-label">CATEGORY</span>
-        <strong id="riskCategory"></strong>
-      </div>
-      <div class="detail-box">
-        <span class="detail-label">WARNING SIGNS</span>
-        <ul id="riskReasons"></ul>
-      </div>
-    </div>
-
-    <p class="disclaimer">AI assessments can make mistakes. Verify important requests independently.</p>
   </div>
 </section>
 
 <!-- URL CHECKER -->
-<section class="reveal" id="urlChecker">
+<section id="urlChecker">
   <div class="section-heading">
-    <div>
-      <div class="eyebrow">03 / LINK SAFETY</div>
-      <h2>Inspect a website.</h2>
-    </div>
+    <span class="eyebrow">02 / LINK ANALYSIS</span>
+    <h2>Check a <span class="accent">URL.</span></h2>
+    <p>Examine a link for suspicious characteristics before trusting it.</p>
   </div>
 
   <div class="scanner-card">
-    <p>Check a link for basic suspicious URL characteristics.</p>
     <form id="urlCheckForm">
-      <label for="urlInput">WEBSITE URL</label>
-      <input id="urlInput" type="url" placeholder="https://example.com" required>
-      <button id="urlCheckButton" class="primary-button" type="submit">Check URL</button>
+      <label for="urlInput">Website URL</label>
+
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="https://example.com"
+        autocomplete="off"
+      >
+
+      <button id="urlCheckButton" class="primary-button" type="submit">
+        Check URL →
+      </button>
     </form>
-    <div id="urlResult" class="result-section hidden" aria-live="polite">
-      <h3 id="urlRiskTitle">URL result</h3>
+
+    <div id="urlResult" class="result-section hidden">
+      <h3 id="urlRiskTitle"></h3>
       <p id="urlRiskText"></p>
       <ul id="urlRiskReasons"></ul>
     </div>
-    <p class="disclaimer">This check cannot guarantee that a website is safe. Avoid opening unfamiliar links.</p>
   </div>
 </section>
 
-<!-- AI ASSISTANT -->
-<section class="reveal" id="assistant">
+<!-- DASHBOARD -->
+<section id="dashboard">
   <div class="section-heading">
-    <div>
-      <div class="eyebrow">04 / CYBERSHIELD AI</div>
-      <h2>Ask our assistant.</h2>
+    <span class="eyebrow">03 / ACTIVITY</span>
+    <h2>Your safety <span class="accent">dashboard.</span></h2>
+    <p>Review your scanning activity.</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="scanner-card dashboard-card">
+      <span class="eyebrow">TOTAL SCANS</span>
+      <h3 id="totalScans">0</h3>
+    </div>
+
+    <div class="scanner-card dashboard-card">
+      <span class="eyebrow">HIGH-RISK DETECTIONS</span>
+      <h3 id="highRiskScans">0</h3>
+    </div>
+
+    <div class="scanner-card dashboard-card">
+      <span class="eyebrow">RECENT ACTIVITY</span>
+      <div id="recentActivity"></div>
     </div>
   </div>
 
-  <div class="scanner-card">
-    <div id="chatMessages" aria-live="polite">
-      <p><strong>CyberShield:</strong> Ask me about scams, phishing, account security or safe reporting.</p>
+  <div class="scanner-card history-card">
+    <div class="history-header">
+      <h3>Scan history</h3>
+      <button id="clearHistoryButton" class="clear-button">
+        Clear history
+      </button>
     </div>
 
-    <div class="examples" id="chatSuggestions">
-      <button class="example-btn" data-question="How can I identify a phishing message?" type="button">Identify phishing</button>
-      <button class="example-btn" data-question="What should I do if I sent money to a scammer in India?" type="button">Report a scam</button>
-      <button class="example-btn" data-question="How can I protect my WhatsApp account?" type="button">Secure WhatsApp</button>
+    <div id="scanHistory"></div>
+  </div>
+</section>
+
+<!-- SCAM LEARNING ACADEMY -->
+<section id="awareness" class="academy-section">
+  <div class="section-heading">
+    <span class="eyebrow">04 / CYBERSHIELD ACADEMY</span>
+    <h2>Learn to recognise <span class="accent">scams.</span></h2>
+    <p>
+      Explore scam types, learn their warning signs and test your
+      knowledge through interactive lessons.
+    </p>
+  </div>
+
+  <div class="academy-progress">
+    <div class="progress-info">
+      <span>Learning progress</span>
+      <strong id="academyProgressText">0 / 10 completed</strong>
     </div>
 
-    <form id="chatForm">
-      <label for="chatInput">YOUR QUESTION</label>
-      <textarea id="chatInput" rows="3" maxlength="4000" placeholder="Ask a cybersecurity question..." required></textarea>
-      <button id="chatSendButton" class="primary-button" type="submit">Send</button>
+    <div class="progress-track">
+      <div id="academyProgressFill" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="academyLessons" class="academy-grid">
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">01</span>
+        <span class="lesson-tag">MESSAGES</span>
+      </div>
+      <h3>Phishing Scams</h3>
+      <p>Recognise fraudulent messages, emails and suspicious links.</p>
+      <button class="academy-open" data-lesson="phishing">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">02</span>
+        <span class="lesson-tag">IMPERSONATION</span>
+      </div>
+      <h3>Digital Arrest Scams</h3>
+      <p>Understand fake law enforcement threats and intimidation tactics.</p>
+      <button class="academy-open" data-lesson="digital-arrest">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">03</span>
+        <span class="lesson-tag">PAYMENTS</span>
+      </div>
+      <h3>UPI & Payment Scams</h3>
+      <p>Recognise deceptive payment requests and financial traps.</p>
+      <button class="academy-open" data-lesson="upi">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">04</span>
+        <span class="lesson-tag">BANKING</span>
+      </div>
+      <h3>OTP & Banking Scams</h3>
+      <p>Protect your credentials, banking information and OTPs.</p>
+      <button class="academy-open" data-lesson="banking">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">05</span>
+        <span class="lesson-tag">CAREERS</span>
+      </div>
+      <h3>Job Scams</h3>
+      <p>Spot fake recruitment offers and deceptive job fees.</p>
+      <button class="academy-open" data-lesson="jobs">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">06</span>
+        <span class="lesson-tag">INVESTMENTS</span>
+      </div>
+      <h3>Investment Scams</h3>
+      <p>Identify unrealistic promises and deceptive financial offers.</p>
+      <button class="academy-open" data-lesson="investment">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">07</span>
+        <span class="lesson-tag">SOCIAL MEDIA</span>
+      </div>
+      <h3>Social Media Scams</h3>
+      <p>Learn about fake profiles, account theft and impersonation.</p>
+      <button class="academy-open" data-lesson="social">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">08</span>
+        <span class="lesson-tag">ONLINE SHOPPING</span>
+      </div>
+      <h3>Shopping Scams</h3>
+      <p>Recognise fake stores, suspicious offers and payment traps.</p>
+      <button class="academy-open" data-lesson="shopping">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">09</span>
+        <span class="lesson-tag">TECH SUPPORT</span>
+      </div>
+      <h3>Tech Support Scams</h3>
+      <p>Recognise fake technical warnings and fraudulent support claims.</p>
+      <button class="academy-open" data-lesson="tech-support">Start lesson →</button>
+    </article>
+
+    <article class="academy-card">
+      <div class="academy-card-top">
+        <span class="lesson-number">10</span>
+        <span class="lesson-tag">ARTIFICIAL INTELLIGENCE</span>
+      </div>
+      <h3>AI & Deepfake Scams</h3>
+      <p>Understand fake voices, videos and AI-assisted impersonation.</p>
+      <button class="academy-open" data-lesson="deepfake">Start lesson →</button>
+    </article>
+
+  </div>
+
+  <!-- LESSON VIEW -->
+  <div id="academyLessonView" class="academy-lesson-view hidden">
+    <button id="academyBackButton" class="text-link">
+      ← Back to Academy
+    </button>
+
+    <div id="academyLessonContent"></div>
+
+    <button id="academyQuizStart" class="primary-button">
+      Take lesson quiz →
+    </button>
+  </div>
+
+  <!-- LESSON QUIZ -->
+  <div id="academyQuizView" class="academy-quiz-view hidden">
+    <button id="academyQuizBack" class="text-link">
+      ← Back to lesson
+    </button>
+
+    <div class="quiz-card">
+      <span class="eyebrow">LESSON QUIZ</span>
+
+      <p id="academyQuizProgress"></p>
+
+      <h3 id="academyQuizQuestion"></h3>
+
+      <div id="academyQuizOptions"></div>
+
+      <div id="academyQuizFeedback"></div>
+
+      <button id="academyQuizNext" class="primary-button hidden">
+        Next question
+      </button>
+    </div>
+  </div>
+
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="assistant">
+  <div class="section-heading">
+    <span class="eyebrow">05 / AI SECURITY ASSISTANT</span>
+    <h2>Ask <span class="accent">CyberShield.</span></h2>
+    <p>
+      Ask questions about suspicious messages, digital safety,
+      online fraud or cybersecurity.
+    </p>
+  </div>
+
+  <div class="scanner-card chat-card">
+    <div class="chat-header">
+      <span class="status-dot"></span>
+      CyberShield Assistant
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+      <div class="assistant-message">
+        Hello! I can help you understand online scams and
+        digital safety. What would you like to know?
+      </div>
+    </div>
+
+    <div id="chatSuggestions" class="chat-suggestions">
+      <button class="example-btn" data-question="How do I identify phishing?">
+        Identify phishing
+      </button>
+      <button class="example-btn" data-question="What should I do if I sent money to a scammer?">
+        Money lost to a scam
+      </button>
+      <button class="example-btn" data-question="How can I secure my WhatsApp account?">
+        Secure WhatsApp
+      </button>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Ask a cybersecurity question..."
+        autocomplete="off"
+      >
+
+      <button id="chatSendButton" class="primary-button" type="submit">
+        Send →
+      </button>
     </form>
   </div>
 </section>
 
-<!-- AWARENESS ACADEMY -->
-<section class="awareness-section reveal" id="awareness">
-  <div class="eyebrow">05 / LEARN & PRACTICE</div>
-  <h2>Cyber awareness<br><span class="muted-text">academy.</span></h2>
-
-  <div class="awareness-grid">
-    <article class="awareness-card">
-      <span class="card-number">01</span>
-      <h3>Phishing</h3>
-      <p>Messages that imitate trusted organisations to trick you into sharing information.</p>
-    </article>
-    <article class="awareness-card">
-      <span class="card-number">02</span>
-      <h3>Digital arrest scams</h3>
-      <p>Scammers impersonate authorities and use fear or urgency to manipulate victims.</p>
-    </article>
-    <article class="awareness-card">
-      <span class="card-number">03</span>
-      <h3>Malicious applications</h3>
-      <p>Untrusted apps can put your information and device security at risk.</p>
-    </article>
-  </div>
-
-  <div class="scanner-card" id="quiz">
-    <div class="eyebrow">KNOWLEDGE CHALLENGE</div>
-    <h3>Test your awareness.</h3>
-    <p id="quizProgress">Question 1</p>
-    <h3 id="quizQuestion">Loading question...</h3>
-    <div id="quizOptions"></div>
-    <div id="quizFeedback" aria-live="polite"></div>
-    <p id="quizScore"></p>
-    <button id="quizNextButton" class="primary-button" type="button">Next question</button>
-  </div>
-</section>
-
-<!-- HELP CENTRE -->
-<section class="reveal" id="help">
+<!-- HELP -->
+<section id="help">
   <div class="section-heading">
-    <div>
-      <div class="eyebrow">06 / INDIA CYBER HELP</div>
-      <h2>Need help?</h2>
+    <span class="eyebrow">06 / REPORT & GET HELP</span>
+    <h2>Need <span class="accent">help?</span></h2>
+    <p>If you believe you have been scammed, take action promptly.</p>
+  </div>
+
+  <div class="help-grid">
+
+    <div class="scanner-card help-card">
+      <h3>Financial cyber fraud</h3>
+      <p>Contact India's cybercrime helpline for financial cyber fraud.</p>
+      <a href="tel:1930" class="primary-button">Call 1930</a>
     </div>
-  </div>
 
-  <div class="awareness-grid">
-    <article class="awareness-card">
-      <span class="card-number">1930</span>
-      <h3>Cyber financial fraud</h3>
-      <p>If you experience financial cyber fraud in India, report it promptly.</p>
-      <a class="text-link" href="tel:1930">Call 1930</a>
-    </article>
-    <article class="awareness-card">
-      <span class="card-number">ONLINE</span>
-      <h3>Cybercrime portal</h3>
-      <p>Use the official portal to report cybercrime.</p>
-      <a class="text-link" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">Visit portal</a>
-    </article>
-    <article class="awareness-card">
-      <span class="card-number">112</span>
-      <h3>Emergency</h3>
-      <p>For immediate emergencies in India.</p>
-      <a class="text-link" href="tel:112">Call 112</a>
-    </article>
+    <div class="scanner-card help-card">
+      <h3>Online reporting</h3>
+      <p>Report cybercrime through the official Indian portal.</p>
+      <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="text-link">
+        Visit cybercrime.gov.in →
+      </a>
+    </div>
+
+    <div class="scanner-card help-card">
+      <h3>Emergency help</h3>
+      <p>Contact emergency services in India when immediate assistance is needed.</p>
+      <a href="tel:112" class="primary-button">Call 112</a>
+    </div>
+
   </div>
 </section>
 
-<section class="closing-section reveal" id="about">
-  <div class="eyebrow">07 / AWARENESS STARTS WITH YOU</div>
-  <h2>Pause. Verify.<br><span class="accent">Protect.</span></h2>
-  <p>Being informed is one of your strongest digital safety habits.</p>
-  <a href="#scanner" class="primary-button">Check a message</a>
+<!-- ABOUT -->
+<section id="about" class="closing-section">
+  <span class="eyebrow">ABOUT CYBERSHIELD</span>
+  <h2>Awareness is your <span class="accent">first defence.</span></h2>
+  <p>
+    CyberShield helps people recognise suspicious digital activity,
+    understand common scams and build safer online habits.
+  </p>
 </section>
 
-</main>
-
+<!-- FOOTER -->
 <footer>
-  <a href="#home" class="brand"><span class="brand-mark">C</span> CyberShield</a>
-  <span>Digital awareness, made clearer.</span>
-  <span>&copy; 2026 CyberShield</span>
+  <div class="brand">
+    <span class="brand-mark">C</span>
+    <span>CyberShield</span>
+  </div>
+
+  <p>Think Before You Trust.</p>
+  <p>Digital awareness. Safer decisions.</p>
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
