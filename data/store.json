@@ -1,0 +1,21 @@
+{
+  "scans": [
+    {
+      "id": "b888f43d-f046-4ef0-86ff-c500aa3f3ed7",
+      "createdAt": "2026-11-30T11:52:23.645Z",
+      "riskLevel": "High",
+      "riskScore": 90,
+      "category": "Phishing",
+      "summary": "The message threatens account blockage and urges the user to click a link to verify their account, a classic phishing tactic. It lacks any legitimate contact details or official branding, indicating a high likelihood of fraud.",
+      "indicators": [
+        "Threat of immediate account block",
+        "Request to click a link for verification"
+      ],
+      "recommendation": "Do not click the link. Close the message, then log in directly to your bank’s official website or app to check your account status. If you suspect a scam, contact your bank’s official customer support line to confirm.",
+      "confidence": "High",
+      "urlChecks": [],
+      "messagePreview": "Your bank account will be blocked today. Click this link immediately to verify your account."
+    }
+  ],
+  "chats": []
+}
