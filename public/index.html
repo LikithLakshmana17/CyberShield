@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b09">
+  <title>CyberShield — Think Before You Trust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="brand"><span class="brand-mark">C</span> CyberShield</a>
+    <div class="nav-links">
+      <a href="#scanner">Scanner</a>
+      <a href="#awareness">Awareness</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#scanner" class="nav-cta">Check a message <span>↗</span></a>
+  </nav>
+
+  <main>
+    <section class="hero reveal">
+      <div class="eyebrow"><span class="status-dot"></span> YOUR DIGITAL SAFETY COMPANION</div>
+      <h1>Think before<br>you <span class="accent">trust.</span></h1>
+      <p class="hero-copy">
+        Suspicious message? Unexpected link? Let AI help you understand
+        the warning signs before you take action.
+      </p>
+      <div class="hero-actions">
+        <a href="#scanner" class="primary-button">Analyse a message <span>↗</span></a>
+        <a href="#awareness" class="text-link">Learn to stay safe <span>↓</span></a>
+      </div>
+      <div class="hero-note">A smarter first step towards digital awareness.</div>
+    </section>
+
+    <section class="scanner-section reveal" id="scanner">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / MESSAGE ANALYSIS</div>
+          <h2>Let's inspect it.</h2>
+        </div>
+        <span class="live-label"><span class="status-dot"></span> AI POWERED</span>
+      </div>
+
+      <div class="scanner-card">
+        <label for="messageInput">PASTE YOUR MESSAGE</label>
+        <textarea id="messageInput" maxlength="3000"
+          placeholder="Paste a suspicious SMS, email, WhatsApp message or other text here..."></textarea>
+        <div class="input-footer">
+          <span id="charCount">0 / 3000 characters</span>
+          <button id="clearBtn" class="clear-button" type="button">Clear text</button>
+        </div>
+        <div class="scanner-actions">
+          <button id="analyzeBtn" class="primary-button analyze-button" type="button">
+            <span id="analyzeBtnText">Analyse message</span>
+            <span>↗</span>
+          </button>
+          <span class="privacy-note">Your message is analysed by AI. Avoid entering passwords or private information.</span>
+        </div>
+        <div class="examples">
+          <span>TRY AN EXAMPLE</span>
+          <button class="example-btn" data-example="Your bank account will be blocked today. Verify your details immediately using this link.">Bank alert</button>
+          <button class="example-btn" data-example="Congratulations! You have been selected for a prize. Pay a processing fee to claim your reward.">Prize message</button>
+          <button class="example-btn" data-example="Hi, your appointment is confirmed for tomorrow at 10 AM. Thank you.">Normal message</button>
+        </div>
+      </div>
+
+      <div id="resultSection" class="result-section hidden" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <div class="eyebrow">ANALYSIS REPORT</div>
+            <h3>What we found</h3>
+          </div>
+          <span id="riskBadge" class="risk-badge">ANALYSED</span>
+        </div>
+
+        <div class="score-panel">
+          <div class="score-number">
+            <span id="riskScore">0</span><small>/100</small>
+          </div>
+          <div class="score-description">
+            <strong id="riskLevel">Analysis complete</strong>
+            <p id="riskSummary"></p>
+          </div>
+        </div>
+
+        <div class="result-details">
+          <div class="detail-box">
+            <span class="detail-label">CATEGORY</span>
+            <strong id="riskCategory">Unclassified</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">WARNING SIGNS</span>
+            <ul id="riskIndicators"></ul>
+          </div>
+          <div class="detail-box recommendation-box">
+            <span class="detail-label">RECOMMENDED ACTION</span>
+            <p id="riskRecommendation"></p>
+          </div>
+        </div>
+        <p class="disclaimer">AI assessments can make mistakes. A low-risk result does not guarantee that a message is safe. Verify important requests independently.</p>
+      </div>
+    </section>
+
+    <section class="awareness-section reveal" id="awareness">
+      <div class="eyebrow">02 / STAY INFORMED</div>
+      <h2>Know what to<br><span class="muted-text">look out for.</span></h2>
+      <div class="awareness-grid">
+        <article class="awareness-card">
+          <span class="card-number">01</span>
+          <h3>Phishing attempts</h3>
+          <p>Messages that imitate trusted organisations to trick you into sharing information or clicking suspicious links.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+        <article class="awareness-card">
+          <span class="card-number">02</span>
+          <h3>Digital arrest scams</h3>
+          <p>Scammers impersonate officials and use fear or urgency to pressure people into following demands.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+        <article class="awareness-card">
+          <span class="card-number">03</span>
+          <h3>Malicious applications</h3>
+          <p>Untrusted apps may request excessive permissions or put your personal information at risk.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing-section reveal" id="about">
+      <div class="eyebrow">03 / AWARENESS STARTS WITH YOU</div>
+      <h2>Pause. Verify.<br><span class="accent">Protect.</span></h2>
+      <p>Being informed is one of your strongest digital safety habits.</p>
+      <a href="#scanner" class="primary-button">Check a message <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="brand"><span class="brand-mark">C</span> CyberShield</a>
+    <span>Digital awareness, made clearer.</span>
+    <span>© 2026 CyberShield</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
