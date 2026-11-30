@@ -298,6 +298,52 @@ async function sendChat(event) {
   }
 }
 
+// MARKDOWN FORMATTER FOR AI CHAT
+function formatChatMessage(message) {
+  let formatted = String(message)
+    // Escape HTML first for security
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  // Code blocks
+  formatted = formatted.replace(/```([\s\S]*?)```/g, (_, code) => {
+    return `<pre><code>${code.trim()}</code></pre>`;
+  });
+
+  // Inline code
+  formatted = formatted.replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  // Headings
+  formatted = formatted.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+  formatted = formatted.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+  formatted = formatted.replace(/^# (.*)$/gm, "<h1>$1</h1>");
+
+  // Bold
+  formatted = formatted.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+  // Italic
+  formatted = formatted.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
+
+  // Bullet lists
+  formatted = formatted.replace(/^\s*[-*]\s+(.*)$/gm, "<li>$1</li>");
+
+  // Numbered lists
+  formatted = formatted.replace(/^\s*\d+\.\s+(.*)$/gm, "<li>$1</li>");
+
+  // Blockquotes
+  formatted = formatted.replace(/^&gt;\s?(.*)$/gm, "<blockquote>$1</blockquote>");
+
+  // Horizontal lines
+  formatted = formatted.replace(/^---$/gm, "<hr>");
+
+  // Line breaks
+  formatted = formatted.replace(/\n/g, "<br>");
+
+  return formatted;
+}
+
+// APPEND CHAT MESSAGE
 function appendChat(sender, message) {
   const container = $("chatMessages");
   if (!container) return;
@@ -309,7 +355,13 @@ function appendChat(sender, message) {
   strong.textContent = sender + ": ";
 
   const text = document.createElement("span");
-  text.textContent = message;
+  text.className = "chat-text";
+
+  if (sender === "CyberShield") {
+    text.innerHTML = formatChatMessage(message);
+  } else {
+    text.textContent = message;
+  }
 
   div.appendChild(strong);
   div.appendChild(text);
